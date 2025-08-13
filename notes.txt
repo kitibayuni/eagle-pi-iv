@@ -1,0 +1,11 @@
+HOW THIS WORKS:
+run the ./build/eagle-eye
+control stream to work the eagle-eye is via http://localhost:6969/ptz?tilt=200
+/external contains a .deb file of the rtps server which must be installed
+this can be ran with v4l2rtspserver -F 30 -W 1920 -H 1080 /dev/video2
+^this is found at rtsp://localhost:8554/unicast
+
+and then this can be converted via ffmpeg using:
+ffmpeg -i rtsp://127.0.0.1:8554/unicast -c:v libx264 -f hls -hls_time 2 -hls_list_size 3 -hls_flag delete_segments /var/www/html/stream.m3u8
+
+and can be found at: http://localhost/stream.m3u8
